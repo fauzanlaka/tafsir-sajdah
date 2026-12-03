@@ -98,31 +98,6 @@ function renderCards(){
   $('#ccount').textContent=list.length+' بطاقة';
   document.querySelectorAll('.fc').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
 }
-
-/* ---------- quiz ---------- */
-const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/[^\u0621-\u064A]/g,'');
-const L=['أ','ب','ج','د'];
-function renderQuiz(){
-  const Q=QUIZ;
-  let h=`<h2>الاختبار</h2><p class="hint">القسم الأول: اختر الإجابة الصحيحة (١٠ أسئلة) · القسم الثاني: أكمل الآية بالكلمة المناسبة (١٠ أسئلة). يمكن الكتابة بدون تشكيل.</p><h3>القسم الأول: اختيار من متعدد</h3>`;
-  Q.mcq.forEach((q,i)=>{h+=`<div class="q" data-i="${i}"><b>${i+1}. ${esc(q.q)}</b>`+q.o.map((o,j)=>`<label><input type="radio" name="m${i}" value="${j}"> <span>${L[j]}) ${esc(o)}</span></label>`).join('')+`<div class="fb"></div></div>`});
-  h+=`<h3>القسم الثاني: أكمل الفراغ</h3>`;
-  Q.fill.forEach((q,i)=>{h+=`<div class="q" data-f="${i}"><b>${i+1}.</b> <span class="ar vs">${q.before} <input class="blank" autocomplete="off" aria-label="الإجابة"> ${q.after}</span> <small>(${q.ref})</small><div class="fb"></div></div>`});
-  h+=`<div class="qact"><button id="qcheck">تصحيح الإجابات</button><button id="qreset" class="sec">إعادة المحاولة</button><span id="qscore"></span></div>`;
-  $('#quizbox').innerHTML=h;
-  $('#qcheck').onclick=()=>{
-    let s=0;
-    Q.mcq.forEach((q,i)=>{const box=document.querySelector(`[data-i="${i}"]`),c=box.querySelector('input:checked'),ok=c&&+c.value===q.a;if(ok)s++;
-      box.classList.toggle('ok',!!ok);box.classList.toggle('no',!ok);
-      box.querySelector('.fb').textContent=(ok?'✓ صحيح. ':'✗ الإجابة الصحيحة: '+L[q.a]+') '+q.o[q.a]+'. ')+q.e});
-    Q.fill.forEach((q,i)=>{const box=document.querySelector(`[data-f="${i}"]`),v=box.querySelector('input').value,ok=norm(v)===norm(q.ans)&&v.trim();if(ok)s++;
-      box.classList.toggle('ok',!!ok);box.classList.toggle('no',!ok);
-      box.querySelector('.fb').textContent=ok?'✓ صحيح':'✗ الإجابة الصحيحة: '+q.ans});
-    $('#qscore').textContent='النتيجة: '+s+' / '+(Q.mcq.length+Q.fill.length);
-  };
-  $('#qreset').onclick=renderQuiz;
-}
-renderQuiz();
 renderCards();go(0);
-const h=location.hash.slice(1);if(['slides','mindmap','cards','quiz'].includes(h))show(h);
+const h=location.hash.slice(1);if(['slides','mindmap','cards'].includes(h))show(h);
 })();
