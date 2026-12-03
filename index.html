@@ -24,11 +24,13 @@
       <button id="prev" aria-label="السابق">›</button>
       <span id="count"></span>
       <button id="next" aria-label="التالي">‹</button>
+      <button id="sout" aria-label="تصغير الخط">A−</button><button id="sin" aria-label="تكبير الخط">A+</button>
       <button id="full" aria-label="ملء الشاشة">⛶</button>
     </div>
   </section>
   <section id="mindmap" class="view">
-    <p class="hint">اضغط على الفرع للطيّ والفتح · مرّر لرؤية الخريطة كاملة · اضغط على الورقة للانتقال إلى الشريحة</p>
+    <p class="hint">اضغط على الفرع للطيّ والفتح · مرّر لرؤية الخريطة كاملة · اضغط على الورقة للانتقال إلى الشريحة · Ctrl/⌘ + عجلة الفأرة أو القرص بإصبعين للتكبير</p>
+    <div class="zbar"><button id="zout" aria-label="تصغير">−</button><span id="zval">100%</span><button id="zin" aria-label="تكبير">+</button><button id="zfit">ملاءمة العرض</button><button id="z100">١٠٠٪</button></div>
     <div id="mapwrap"><svg id="map"></svg></div>
   </section>
   <section id="cards" class="view">

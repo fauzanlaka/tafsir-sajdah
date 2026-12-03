@@ -44,6 +44,9 @@ window.goSlide=i=>{show('slides');go(i+2)};
 /* ---------- mind map ---------- */
 const collapsed=new Set();
 function wrap(s,n){const out=[];let l='';for(const w of s.split(/(?<=[\s·–:—])|(?<=[)])/)){ if((l+w).length>n&&l){out.push(l);l=w}else l+=w}if(l)out.push(l);return out.slice(0,3)}
+let Z=1,MW=1500,MH=900;
+function applyZ(){const s=$('#map');s.style.width=MW*Z+'px';s.style.height=MH*Z+'px';$('#zval').textContent=Math.round(Z*100)+'%'}
+function setZ(n,fx,fy){const w=$('#mapwrap'),o=Z;Z=Math.max(.3,Math.min(3,n));fx=fx??w.clientWidth/2;fy=fy??w.clientHeight/2;const px=(w.scrollLeft+fx)/o,py=(w.scrollTop+fy)/o;applyZ();w.scrollLeft=px*Z-fx;w.scrollTop=py*Z-fy}
 function drawMap(){
   const svg=$('#map'),NS='http://www.w3.org/2000/svg';
   const rowH=34, W=1500, cx=W/2;
@@ -53,7 +56,7 @@ function drawMap(){
   const hOf=b=>collapsed.has(b.t.id)?rowH*1.6:Math.max(rowH*1.6,b.leaves.length*rowH);
   const total=side=>side.reduce((a,b)=>a+hOf(b)+14,0);
   const H=Math.max(total(sides[0]),total(sides[1]))+60, cy=H/2;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);MW=W;MH=H;applyZ();
   let g='';
   g+=`<ellipse cx="${cx}" cy="${cy}" rx="105" ry="48" fill="#0f5132"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f5d98b" font-size="26" font-family="Amiri,serif">السجدة</text><text x="${cx}" y="${cy+24}" text-anchor="middle" fill="#fff" font-size="15">سورة السجدة</text>`;
   sides.forEach((side,si)=>{
@@ -82,8 +85,27 @@ function drawMap(){
   svg.innerHTML=g;
   svg.querySelectorAll('[data-b]').forEach(n=>n.onclick=()=>{const id=n.dataset.b;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);drawMap()});
   svg.querySelectorAll('[data-s]').forEach(n=>n.onclick=()=>goSlide(+n.dataset.s));
-  const w=$('#mapwrap'); if(!w.dataset.c){w.scrollLeft=(W-w.clientWidth)/2;w.dataset.c=1}
+  const w=$('#mapwrap'); if(!w.dataset.c){w.dataset.c=1;Z=Math.min(1,(w.clientWidth-8)/W);applyZ();w.scrollLeft=(W*Z-w.clientWidth)/2}
 }
+
+/* zoom controls */
+$('#zin').onclick=()=>setZ(Z*1.2);$('#zout').onclick=()=>setZ(Z/1.2);
+$('#z100').onclick=()=>setZ(1);$('#zfit').onclick=()=>{const w=$('#mapwrap');setZ((w.clientWidth-8)/MW);w.scrollLeft=0;w.scrollTop=0};
+(function(){const w=$('#mapwrap');
+  w.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=w.getBoundingClientRect();setZ(Z*Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  let drag=null,moved=false;
+  w.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop};moved=false});
+  window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;w.classList.add('pan')}w.scrollLeft=drag.l-dx;w.scrollTop=drag.t-dy});
+  window.addEventListener('pointerup',()=>{drag=null;w.classList.remove('pan')});
+  w.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  let pd=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  w.addEventListener('touchstart',e=>{if(e.touches.length===2)pd={d:dist(e.touches),z:Z}},{passive:true});
+  w.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd){e.preventDefault();const r=w.getBoundingClientRect();setZ(pd.z*dist(e.touches)/pd.d,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)}},{passive:false});
+  w.addEventListener('touchend',()=>pd=null);
+})();
+/* slide text zoom */
+let SZ=1;const setSZ=n=>{SZ=Math.max(.7,Math.min(1.8,n));$('#stage').style.setProperty('--sz',SZ)};
+$('#sin').onclick=()=>setSZ(SZ+.1);$('#sout').onclick=()=>setSZ(SZ-.1);
 
 /* ---------- cards ---------- */
 let active='all', order=D.cards.map((_,i)=>i);

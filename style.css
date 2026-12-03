@@ -56,3 +56,9 @@ main{flex:1;min-height:0;display:flex}
 @media(max-width:600px){.top{padding:8px 12px}}
 @media print{.top,.ctrl{display:none}}
 #mapwrap,#map{direction:ltr}
+
+.zbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.zbar button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:4px 14px;font:inherit;cursor:pointer;min-width:36px}
+#zval{min-width:52px;text-align:center;color:var(--mute)}
+#mapwrap{cursor:grab}#mapwrap.pan{cursor:grabbing;user-select:none}#map{display:block;max-width:none}
+.slide>*{zoom:var(--sz,1)}
