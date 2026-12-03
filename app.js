@@ -14,15 +14,15 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.datase
 
 /* ---------- slides ---------- */
 const slides=[];
-slides.push(`<div class="slide cover" style="--c:#0f5132"><div class="big">${D.titleAr}</div><h1>${D.title}</h1><p>สรุปเนื้อหาอายะฮ์ 1–30</p><p>${D.source}</p></div>`);
-slides.push(`<div class="slide" style="--c:#0f5132"><h2>สารบัญ</h2><div class="agenda">${D.themes.map(t=>{
+slides.push(`<div class="slide cover" style="--c:#0f5132"><div class="big">${D.titleAr}</div><h1>${D.title}</h1><p>ملخص الآيات ١–٣٠</p><p>${D.source}</p></div>`);
+slides.push(`<div class="slide" style="--c:#0f5132"><h2>الفهرس</h2><div class="agenda">${D.themes.map(t=>{
   const n=D.topics.filter(x=>x.theme===t.id).length;
-  return `<div style="--c:${t.color}" data-theme="${t.id}"><b>${t.name}</b><small>${n} หัวข้อ</small></div>`}).join('')}</div></div>`);
+  return `<div style="--c:${t.color}" data-theme="${t.id}"><b>${t.name}</b><small>${n} موضوعات</small></div>`}).join('')}</div></div>`);
 D.topics.forEach((t,i)=>{
   const th=col(t.theme);
-  slides.push(`<div class="slide" id="s${i}" style="--c:${th.color}"><span class="tag">${th.name} · ${/^\d/.test(t.v)?'อายะฮ์ '+t.v:t.v}</span><h2>${esc(t.title)}</h2>${t.ar?`<div class="arq ar">${t.ar}</div>`:''}<ul>${t.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`);
+  slides.push(`<div class="slide" id="s${i}" style="--c:${th.color}"><span class="tag">${th.name} · ${/^[\d٠-٩]/.test(t.v)?'الآية '+t.v:t.v}</span><h2>${esc(t.title)}</h2>${t.ar?`<div class="arq ar">${t.ar}</div>`:''}<ul>${t.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`);
 });
-slides.push(`<div class="slide cover" style="--c:#0f5132"><div class="big">الحمد لله</div><h1>จบการสรุป</h1><p>ลองทบทวนด้วย “มายด์แมป” และ “การ์ด” ได้ที่แท็บด้านบน</p></div>`);
+slides.push(`<div class="slide cover" style="--c:#0f5132"><div class="big">الحمد لله</div><h1>تم الملخص</h1><p>راجع الدرس عبر «الخريطة الذهنية» و«البطاقات» من الأعلى</p></div>`);
 $('#stage').innerHTML=slides.join('');
 const els=[...document.querySelectorAll('.slide')];
 let cur=0;
@@ -31,8 +31,8 @@ $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 $('#full').onclick=()=>{const s=$('#slides');document.fullscreenElement?document.exitFullscreen():s.requestFullscreen&&s.requestFullscreen()};
 document.addEventListener('keydown',e=>{
   if(!$('#slides').classList.contains('on')||e.target.tagName==='INPUT')return;
-  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
-  if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
+  if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowRight','PageUp'].includes(e.key))go(cur-1);
   if(e.key==='Home')go(0);if(e.key==='End')go(els.length-1);
 });
 let tx=null;$('#stage').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
@@ -55,7 +55,7 @@ function drawMap(){
   const H=Math.max(total(sides[0]),total(sides[1]))+60, cy=H/2;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
   let g='';
-  g+=`<ellipse cx="${cx}" cy="${cy}" rx="105" ry="48" fill="#0f5132"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f5d98b" font-size="26" font-family="Amiri,serif">السجدة</text><text x="${cx}" y="${cy+24}" text-anchor="middle" fill="#fff" font-size="15">สูเราะฮ์อัสสัจดะฮ์</text>`;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="105" ry="48" fill="#0f5132"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f5d98b" font-size="26" font-family="Amiri,serif">السجدة</text><text x="${cx}" y="${cy+24}" text-anchor="middle" fill="#fff" font-size="15">سورة السجدة</text>`;
   sides.forEach((side,si)=>{
     const dir=si?1:-1; let y=(H-total(side))/2+7;
     side.forEach(b=>{
@@ -69,11 +69,11 @@ function drawMap(){
         const lx=bx+dir*(bw/2+40);
         b.leaves.forEach((o,k)=>{
           const ly=y+k*rowH+rowH/2+(h-b.leaves.length*rowH)/2, lw=330;
-          const label=(/^\d/.test(o.x.v)?o.x.v+' · ':'')+o.x.title;
-          const t=label.length>34?label.slice(0,33)+'…':label;
+          const label=(/^[\d٠-٩]/.test(o.x.v)?'آ'+o.x.v+' · ':'')+o.x.title;
+          const t=label.length>38?label.slice(0,37)+'…':label;
           g+=`<path d="M${bx+dir*bw/2},${by} C${bx+dir*(bw/2+25)},${by} ${lx-dir*25},${ly} ${lx},${ly}" stroke="${c}" stroke-width="1.6" fill="none" opacity=".6"/>`;
           const rx=dir>0?lx:lx-lw;
-          g+=`<g class="node" data-s="${o.i}"><rect x="${rx}" y="${ly-14}" width="${lw}" height="28" rx="8" fill="#fff" stroke="${c}"/><text x="${rx+10}" y="${ly+5}" font-size="12.5" fill="#1f2937">${esc(t)}</text><title>${esc(o.x.title)}</title></g>`;
+          g+=`<g class="node" data-s="${o.i}"><rect x="${rx}" y="${ly-14}" width="${lw}" height="28" rx="8" fill="#fff" stroke="${c}"/><text x="${rx+lw-10}" text-anchor="end" y="${ly+5}" font-size="13" fill="#1f2937">${esc(t)}</text><title>${esc(o.x.title)}</title></g>`;
         });
       }
       y+=h+14;
@@ -87,7 +87,7 @@ function drawMap(){
 
 /* ---------- cards ---------- */
 let active='all', order=D.cards.map((_,i)=>i);
-$('#filters').innerHTML=`<button class="chip on" style="--c:#0f5132" data-f="all">ทั้งหมด</button>`+D.themes.map(t=>`<button class="chip" style="--c:${t.color}" data-f="${t.id}">${t.name}</button>`).join('');
+$('#filters').innerHTML=`<button class="chip on" style="--c:#0f5132" data-f="all">الكل</button>`+D.themes.map(t=>`<button class="chip" style="--c:${t.color}" data-f="${t.id}">${t.name}</button>`).join('');
 $('#filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;active=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderCards()};
 $('#q').oninput=renderCards;
 $('#shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}renderCards()};
@@ -95,7 +95,7 @@ function renderCards(){
   const q=$('#q').value.trim();
   const list=order.map(i=>D.cards[i]).filter(c=>(active==='all'||c[0]===active)&&(!q||(c[1]+c[2]).includes(q)));
   $('#grid').innerHTML=list.map(c=>{const t=col(c[0]);return `<div class="fc" style="--c:${t.color}"><div class="in"><div class="f"><small>${t.name}</small><b>${esc(c[1])}</b></div><div class="b">${esc(c[2])}</div></div></div>`}).join('');
-  $('#ccount').textContent=list.length+' ใบ';
+  $('#ccount').textContent=list.length+' بطاقة';
   document.querySelectorAll('.fc').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
 }
 renderCards();go(0);
