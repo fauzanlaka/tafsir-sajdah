@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตัฟซีรสูเราะฮ์อัสสัจดะฮ์ · สไลด์ มายด์แมป การ์ด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="ar">السجدة</span> ตัฟซีรสูเราะฮ์อัสสัจดะฮ์</div>
+  <nav id="tabs">
+    <button data-view="slides" class="on">สไลด์</button>
+    <button data-view="mindmap">มายด์แมป</button>
+    <button data-view="cards">การ์ด</button>
+  </nav>
+</header>
+<main>
+  <section id="slides" class="view on">
+    <div id="stage"></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="ก่อนหน้า">‹</button>
+      <span id="count"></span>
+      <button id="next" aria-label="ถัดไป">›</button>
+      <button id="full" aria-label="เต็มจอ">⛶</button>
+    </div>
+  </section>
+  <section id="mindmap" class="view">
+    <p class="hint">คลิกที่กิ่งเพื่อย่อ/ขยาย · ลากหรือเลื่อนเพื่อดูทั้งหมด · คลิกใบเพื่อไปยังสไลด์</p>
+    <div id="mapwrap"><svg id="map"></svg></div>
+  </section>
+  <section id="cards" class="view">
+    <div class="bar">
+      <input id="q" type="search" placeholder="ค้นหาการ์ด…">
+      <div id="filters"></div>
+      <button id="shuffle">สลับลำดับ</button>
+    </div>
+    <p class="hint">คลิกการ์ดเพื่อพลิกดูคำตอบ · <span id="ccount"></span></p>
+    <div id="grid"></div>
+  </section>
+</main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
